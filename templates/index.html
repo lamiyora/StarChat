@@ -816,6 +816,8 @@ body.light .tab {
 
 </div>
 
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
 <script>
 /*
  * 星夜聊天室 - 前端測試版本
@@ -927,70 +929,95 @@ document.addEventListener("keydown", function(event) {
 });
 
 
+
 // ========================================
-// 新增聊天訊息
+// 建立 Socket.IO 連線
 // ========================================
 
-function addMessage(text) {
+const socket = io();
 
-  // 移除空聊天室提示
-  if (emptyChat) {
-    emptyChat.remove();
-  }
 
-  const row = document.createElement("div");
-  row.className = "msg";
+// ========================================
+// 接收伺服器廣播的聊天訊息
+// ========================================
 
-  const now = new Date();
+socket.on("chat_message", function(data) {
 
-  const time = now.toLocaleTimeString("zh-TW", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
-  });
+    addMessage(data);
 
-  const timeElement = document.createElement("span");
-  timeElement.className = "time";
-  timeElement.textContent = time;
+});
 
-  const nameElement = document.createElement("span");
-  nameElement.className = "name";
-  nameElement.textContent = currentUser;
 
-  const textElement = document.createElement("span");
-  textElement.className = "msg-text";
-  textElement.textContent = text;
+// ========================================
+// 顯示聊天訊息
+// ========================================
 
-  row.appendChild(timeElement);
-  row.appendChild(nameElement);
-  row.appendChild(textElement);
+function addMessage(data) {
 
-  messages.appendChild(row);
+    if (emptyChat && emptyChat.parentNode) {
+        emptyChat.remove();
+    }
 
-  // 自動捲動到最新訊息
-  messages.scrollTop = messages.scrollHeight;
+    const row = document.createElement("div");
+    row.className = "msg";
 
+    const now = new Date();
+
+    const time = now.toLocaleTimeString("zh-TW", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    });
+
+    const timeElement = document.createElement("span");
+    timeElement.className = "time";
+    timeElement.textContent = time;
+
+    const nameElement = document.createElement("span");
+    nameElement.className = "name";
+    nameElement.textContent = data.username;
+
+    const textElement = document.createElement("span");
+    textElement.className = "msg-text";
+    textElement.textContent = data.message;
+
+    row.appendChild(timeElement);
+    row.appendChild(nameElement);
+    row.appendChild(textElement);
+
+    messages.appendChild(row);
+
+    messages.scrollTop = messages.scrollHeight;
 }
 
 
 // ========================================
-// 發送訊息
+// 發送訊息給伺服器
 // ========================================
 
 function sendMessage() {
 
-  const text = input.value.trim();
+    const text = input.value.trim();
 
-  if (text.length === 0) {
-    return;
-  }
+    if (text.length === 0) {
+        return;
+    }
 
-  addMessage(text);
+    if (!socket.connected) {
+        alert("目前尚未連線到聊天室伺服器！");
+        return;
+    }
 
-  input.value = "";
-  input.focus();
+    socket.emit("chat_message", {
+        username: currentUser,
+        message: text
+    });
+
+    input.value = "";
+    input.focus();
 
 }
+
 
 sendBtn.addEventListener("click", sendMessage);
 
