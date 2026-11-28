@@ -1,0 +1,95 @@
+.dynamic-member {
+    min-height: 32px;
+    transition: background 0.15s;
+}
+
+.dynamic-member:hover {
+    background-color: #ffffff0a;
+}
+
+.dynamic-member .member-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.presence-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.online-dot {
+    background: #62d28b;
+    box-shadow: 0 0 5px #62d28b66;
+}
+
+.offline-dot {
+    background: #657382;
+}
+
+.offline-member {
+    opacity: 0.55;
+}
+
+.offline-member .avatar {
+    background: #657382;
+    color: #d8e0e8;
+}
+
+.offline-member .member-tag {
+    color: #8794a3;
+}
+
+.connection-status {
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.connected {
+    color: #62d28b;
+}
+
+.disconnected {
+    color: #e1b669;
+}
+
+.system-join {
+    border-left-color: #62d28b;
+    color: #8bcfa5;
+}
+
+.system-leave {
+    border-left-color: #e6c16b;
+    color: #e6c16b;
+}
+
+.system-error {
+    border-left-color: #e87878;
+    color: #efa0a0;
+}
+
+.send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+body.light .system-msg {
+    background: #e1e9f0;
+}
+
+body.light .system-join,
+body.light .connected {
+    color: #287947;
+}
+
+body.light .system-leave,
+body.light .disconnected {
+    color: #986f22;
+}
+
+body.light .system-error {
+    color: #af3636;
+}
