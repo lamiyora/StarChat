@@ -76,7 +76,7 @@ def handle_chat_message(data):
 # ==============================
 
 if __name__ == "__main__":
-    print("星夜聊天室伺服器啟動中...")
+    print("聊天室伺服器啟動中...")
     socketio.run(
         app,
         host="0.0.0.0",
