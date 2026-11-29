@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EzChat - 帳號註冊</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+<div class="window">
+
+    <div class="titlebar">
+        <span>EzChat - 帳號註冊</span>
+        <span>— □ ×</span>
+    </div>
+
+    <div class="content">
+
+        <div class="logo">💬</div>
+
+        <h1>EzChat</h1>
+
+        <div class="subtitle">
+            建立你的EzChat帳號
+        </div>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/register">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="username">使用者帳號</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="4至20位英文或數字"
+                   minlength="4"
+                   maxlength="20"
+                   pattern="[A-Za-z0-9_]{4,20}"
+                   autocomplete="username"
+                   required>
+
+            <label for="nickname">聊天室暱稱</label>
+
+            <input type="text"
+                   id="nickname"
+                   name="nickname"
+                   placeholder="輸入聊天室顯示名稱"
+                   maxlength="20"
+                   required>
+
+            <label for="password">使用者密碼</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="至少8個字元"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   required>
+
+            <label for="confirm_password">確認密碼</label>
+
+            <input type="password"
+                   id="confirm_password"
+                   name="confirm_password"
+                   placeholder="再次輸入密碼"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   required>
+
+            <button type="submit">
+                建立帳號
+            </button>
+
+        </form>
+
+        <div class="footer">
+            已經有帳號？
+            <a href="/login">立即登入</a>
+        </div>
+
+    </div>
+
+    <div class="version">
+        EzChat | Account System
+    </div>
+
+</div>
+
+</body>
+</html>

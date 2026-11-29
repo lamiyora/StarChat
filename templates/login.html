@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EzChat - 使用者登入</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+<div class="window">
+
+    <div class="titlebar">
+        <span>EzChat - 使用者登入</span>
+        <span>— □ ×</span>
+    </div>
+
+    <div class="content">
+
+        <div class="logo">💬</div>
+
+        <h1>EzChat</h1>
+
+        <div class="subtitle">
+            歡迎回到EzChat
+        </div>
+
+        {% if registered %}
+        <div class="success">
+            註冊成功，請登入帳號！
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/login" id="loginForm">
+            <div id="loginError" class="error" hidden></div>
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token }}">
+
+            <label for="username">使用者帳號</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="請輸入帳號"
+                   maxlength="20"
+                   autocomplete="username"
+                   required>
+
+            <label for="password">使用者密碼</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="請輸入密碼"
+                   maxlength="128"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit">
+                登入聊天室
+            </button>
+
+        </form>
+
+        <div class="footer">
+            還沒有帳號？
+            <a href="/register">立即註冊</a>
+        </div>
+
+    </div>
+
+    <div class="version">
+        EzChat | Account System
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = form.querySelector("button");
+    const error = document.getElementById("loginError");
+    button.disabled = true;
+    error.hidden = true;
+    try {
+        const response = await fetch("/login", {method: "POST", body: new FormData(form)});
+        if (response.status === 400) throw new Error("登入頁面已過期，請重新整理後再試。");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "登入失敗");
+        // Do not revoke a token copied from another tab by the browser.
+        sessionStorage.setItem("ezchat_token", data.token);
+        location.replace("/");
+    } catch (e) {
+        error.textContent = e.message;
+        error.hidden = false;
+    } finally { button.disabled = false; }
+});
+</script>
+</body>
+</html>
